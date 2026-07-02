@@ -1,0 +1,38 @@
+name: telemetryformer
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  # Python版本
+  - python=3.9
+  
+  # PyTorch (CPU版本，如需GPU请改为 pytorch::pytorch=1.13.1=py3.9_cuda11.7*)
+  - pytorch::pytorch=1.13.1
+  - pytorch::torchvision
+  - pytorch::torchaudio
+  
+  # 基础科学计算
+  - numpy=1.23
+  - pandas=1.5
+  - scikit-learn=1.2
+  
+  # 可视化
+  - matplotlib=3.6
+  
+  # 其他依赖
+  - tqdm
+  
+  # pip安装额外的包
+  - pip
+  - pip:
+    # DGL (图神经网络库，用于GDN和MTAD_GAT模型)
+    # 如需GPU版本，请改为 dgl -f https://data.dgl.ai/wheels/cu117/repo.html
+    - dgl -f https://data.dgl.ai/wheels/torch-1.13/repo.html
+    
+    # 科学绘图风格
+    - SciencePlots
+    
+    # Excel读取
+    - xlrd==1.2.0
